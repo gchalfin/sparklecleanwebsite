@@ -1,97 +1,1041 @@
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>coder-app-name</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    <style>
-      /* 内联样式确保主题色立即生效，避免闪烁 */
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        height: 100%;
-      }
-      html.light,
-      html.light body {
-        background-color: #ffffff !important;
-        color: #000000;
-      }
-      html.dark,
-      html.dark body {
-        background-color: #1a1a1a !important;
-        color: #ffffff;
-      }
-    </style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkleHome — Professional Cleaning Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
-      // 在 React 加载前立即设置主题，避免闪烁
-      (function () {
-        const isInIframe = window.self !== window.top;
-
-        function applyThemeToDOM(theme) {
-          document.documentElement.classList.remove("light", "dark");
-          document.documentElement.classList.add(theme);
-          document.documentElement.setAttribute("data-theme", theme);
-        }
-
-        if (isInIframe) {
-          // 监听父窗口主动推送的主题消息
-          window.addEventListener("message", function (event) {
-            if (event.data && typeof event.data.theme === "string") {
-              const theme = event.data.theme;
-              if (theme === "light" || theme === "dark") {
-                applyThemeToDOM(theme);
-              }
-            }
-          });
-        } else {
-          // 非 iframe 环境，使用默认 light 主题
-          applyThemeToDOM("light");
-        }
-      })();
-    </script>
-      <script>
-      (function () {
-        if (window.self === window.top) return;
-        var reported = {};
-        window.addEventListener("error", function (event) {
-          // 资源加载失败的 error 事件没有 message，此处仅上报 JS 运行时错误
-          if (!event || !event.message) return;
-          var key =
-            event.message + "|" + (event.filename || "") + "|" + (event.lineno || 0);
-          if (reported[key]) return; // 相同错误只上报一次，避免渲染循环刷屏
-          reported[key] = true;
-          try {
-            window.parent.postMessage(
-              {
-                type: "sandbox-runtime-error",
-                payload: {
-                  message: String(event.message).slice(0, 500),
-                  filename: event.filename || "",
-                  lineno: event.lineno || 0,
-                  colno: event.colno || 0,
-                  stack:
-                    event.error && event.error.stack
-                      ? String(event.error.stack).slice(0, 2000)
-                      : ""
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'jakarta': ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        'sky-soft': '#E0F2FE',
+                        'mint-fresh': '#CCFBF1',
+                        'slate-deep': '#0F172A',
+                        'teal-primary': '#0284C7',
+                    }
                 }
-              },
-              "*"
-            );
-          } catch (e) {
-            /* 上报失败不影响页面运行 */
-          }
-        });
-      })();
+            }
+        }
     </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+    <style>
+        * {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+        }
+
+        .glass-strong {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .glass-subtle {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .mesh-gradient {
+            background: 
+                radial-gradient(ellipse at 20% 20%, #E0F2FE 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 10%, #CCFBF1 0%, transparent 40%),
+                radial-gradient(ellipse at 60% 80%, #E0F2FE 0%, transparent 50%),
+                radial-gradient(ellipse at 10% 90%, #CCFBF1 0%, transparent 40%),
+                linear-gradient(135deg, #FFFFFF 0%, #E0F2FE 50%, #CCFBF1 100%);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .orb-blue {
+            background: #7DD3FC;
+        }
+
+        .orb-mint {
+            background: #99F6E4;
+        }
+
+        .orb-white {
+            background: #FFFFFF;
+        }
+
+        .orb-cyan {
+            background: #67E8F9;
+        }
+
+        .time-pill {
+            transition: all 0.2s ease;
+        }
+
+        .time-pill.active {
+            background: #0284C7;
+            color: white;
+            border-color: #0284C7;
+        }
+
+        .frequency-pill {
+            transition: all 0.2s ease;
+        }
+
+        .frequency-pill.active {
+            background: #0284C7;
+            color: white;
+            border-color: #0284C7;
+        }
+
+        .service-type-btn {
+            transition: all 0.2s ease;
+        }
+
+        .service-type-btn.active {
+            background: rgba(2, 132, 199, 0.1);
+            border-color: #0284C7;
+            color: #0284C7;
+        }
+
+        .stepper-btn {
+            transition: all 0.15s ease;
+        }
+
+        .stepper-btn:active {
+            transform: scale(0.92);
+        }
+
+        .modal-overlay {
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-content {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #0284C7;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .price-pop {
+            animation: pricePop 0.3s ease;
+        }
+
+        @keyframes pricePop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-anim-delay {
+            animation: float 6s ease-in-out infinite;
+            animation-delay: -3s;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(2, 132, 199, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(2, 132, 199, 0.5);
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(40%) sepia(80%) saturate(500%) hue-rotate(170deg);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="mesh-gradient min-h-screen overflow-x-hidden relative">
+    <!-- Decorative Orbs -->
+    <div class="orb orb-blue w-96 h-96 -top-20 -left-20 fixed"></div>
+    <div class="orb orb-mint w-80 h-80 top-1/3 -right-20 fixed"></div>
+    <div class="orb orb-cyan w-72 h-72 bottom-20 left-1/4 fixed"></div>
+    <div class="orb orb-white w-64 h-64 top-1/2 left-1/2 fixed"></div>
+    <div class="orb orb-blue w-56 h-56 bottom-0 right-1/3 fixed"></div>
+
+    <!-- Sticky Glass Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-strong shadow-lg shadow-black/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-18">
+                <!-- Brand -->
+                <a href="#" class="flex items-center gap-2">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-primary to-cyan-400 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold text-slate-deep">Sparkle<span class="text-teal-primary">Home</span></span>
+                </a>
+
+                <!-- Nav Links (Desktop) -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#services" class="nav-link text-sm font-medium text-slate-700 hover:text-teal-primary transition-colors">Services</a>
+                    <a href="#how-it-works" class="nav-link text-sm font-medium text-slate-700 hover:text-teal-primary transition-colors">How It Works</a>
+                    <a href="#reviews" class="nav-link text-sm font-medium text-slate-700 hover:text-teal-primary transition-colors">Reviews</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#booking" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 bg-teal-primary hover:bg-sky-700 text-white text-sm font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-teal-primary/25 hover:shadow-teal-primary/40">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        Book a Clean
+                    </a>
+                    <!-- Mobile menu button -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-white/50 transition-colors">
+                        <svg class="w-6 h-6 text-slate-deep" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden glass-strong border-t border-white/50">
+            <div class="px-4 py-3 space-y-2">
+                <a href="#services" class="block px-3 py-2 text-sm font-medium text-slate-700 hover:text-teal-primary rounded-lg hover:bg-white/50 transition-colors">Services</a>
+                <a href="#how-it-works" class="block px-3 py-2 text-sm font-medium text-slate-700 hover:text-teal-primary rounded-lg hover:bg-white/50 transition-colors">How It Works</a>
+                <a href="#reviews" class="block px-3 py-2 text-sm font-medium text-slate-700 hover:text-teal-primary rounded-lg hover:bg-white/50 transition-colors">Reviews</a>
+                <a href="#booking" class="block px-3 py-2 text-sm font-semibold text-white bg-teal-primary rounded-lg text-center">Book a Clean</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-24 md:pt-32 pb-12 md:pb-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+                <!-- Left Column: Headline & Trust -->
+                <div class="space-y-8">
+                    <div class="space-y-5">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm font-medium text-teal-primary">
+                            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                            Available Today in Your Area
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-deep leading-tight">
+                            A Spotless Home, Booked in <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-primary to-cyan-500">60 Seconds</span>
+                        </h1>
+                        <p class="text-lg text-slate-600 max-w-lg leading-relaxed">
+                            Professional, vetted cleaners using eco-friendly products. Get an instant quote and book your sparkling clean home today.
+                        </p>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="glass rounded-2xl p-4 text-center space-y-2">
+                            <div class="w-10 h-10 mx-auto rounded-xl bg-blue-100 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-teal-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                </svg>
+                            </div>
+                            <p class="text-xs font-semibold text-slate-deep">Vetted Professionals</p>
+                            <p class="text-xs text-slate-500">Background-checked</p>
+                        </div>
+                        <div class="glass rounded-2xl p-4 text-center space-y-2">
+                            <div class="w-10 h-10 mx-auto rounded-xl bg-green-100 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 7.5h.5a2 2 0 012 2v1.5a2 2 0 002 2h1.5a2 2 0 012 2V18a2 2 0 002 2h1a2 2 0 002-2v-5.298A11.955 11.955 0 0112 2.944"/>
+                                </svg>
+                            </div>
+                            <p class="text-xs font-semibold text-slate-deep">Eco-Friendly</p>
+                            <p class="text-xs text-slate-500">Green products only</p>
+                        </div>
+                        <div class="glass rounded-2xl p-4 text-center space-y-2">
+                            <div class="w-10 h-10 mx-auto rounded-xl bg-amber-100 flex items-center justify-center">
+                                <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                                </svg>
+                            </div>
+                            <p class="text-xs font-semibold text-slate-deep">100% Satisfaction</p>
+                            <p class="text-xs text-slate-500">Guaranteed or free redo</p>
+                        </div>
+                    </div>
+
+                    <!-- Social Proof -->
+                    <div class="flex items-center gap-4">
+                        <div class="flex -space-x-2">
+                            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-pink-400 to-rose-500 border-2 border-white flex items-center justify-center text-white text-xs font-bold">S</div>
+                            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 border-2 border-white flex items-center justify-center text-white text-xs font-bold">M</div>
+                            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 border-2 border-white flex items-center justify-center text-white text-xs font-bold">A</div>
+                            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-green-400 to-emerald-500 border-2 border-white flex items-center justify-center text-white text-xs font-bold">J</div>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1">
+                                <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-0.5"><span class="font-semibold text-slate-700">4.9/5</span> from 2,400+ happy homes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Booking Form -->
+                <div id="booking" class="glass rounded-3xl p-6 md:p-8 shadow-2xl shadow-black/10 float-anim">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-teal-primary/10 flex items-center justify-center">
+                            <svg class="w-4 h-4 text-teal-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <h2 class="text-xl font-bold text-slate-deep">Instant Booking</h2>
+                    </div>
+
+                    <form id="bookingForm" class="space-y-5">
+                        <!-- Service Type -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Service Type</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" class="service-type-btn active rounded-xl border-2 border-teal-primary/30 p-3 text-center transition-all" data-service="standard" data-price="25">
+                                    <div class="text-lg mb-1">🧹</div>
+                                    <div class="text-xs font-semibold text-slate-deep">Standard</div>
+                                    <div class="text-xs text-slate-500">from $25/rm</div>
+                                </button>
+                                <button type="button" class="service-type-btn rounded-xl border-2 border-white/60 p-3 text-center transition-all hover:border-teal-primary/30" data-service="deep" data-price="40">
+                                    <div class="text-lg mb-1">✨</div>
+                                    <div class="text-xs font-semibold text-slate-deep">Deep Clean</div>
+                                    <div class="text-xs text-slate-500">from $40/rm</div>
+                                </button>
+                                <button type="button" class="service-type-btn rounded-xl border-2 border-white/60 p-3 text-center transition-all hover:border-teal-primary/30" data-service="moveinout" data-price="50">
+                                    <div class="text-lg mb-1">📦</div>
+                                    <div class="text-xs font-semibold text-slate-deep">Move In/Out</div>
+                                    <div class="text-xs text-slate-500">from $50/rm</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Home Size: Bedrooms & Bathrooms -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Bedrooms</label>
+                                <div class="flex items-center gap-3 glass-subtle rounded-xl p-2">
+                                    <button type="button" class="stepper-btn w-9 h-9 rounded-lg bg-white/80 border border-white/60 flex items-center justify-center text-teal-primary font-bold text-lg shadow-sm hover:bg-teal-primary hover:text-white transition-colors" onclick="adjustRooms('bedrooms', -1)">−</button>
+                                    <span id="bedroomsCount" class="text-lg font-bold text-slate-deep flex-1 text-center">2</span>
+                                    <button type="button" class="stepper-btn w-9 h-9 rounded-lg bg-white/80 border border-white/60 flex items-center justify-center text-teal-primary font-bold text-lg shadow-sm hover:bg-teal-primary hover:text-white transition-colors" onclick="adjustRooms('bedrooms', 1)">+</button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Bathrooms</label>
+                                <div class="flex items-center gap-3 glass-subtle rounded-xl p-2">
+                                    <button type="button" class="stepper-btn w-9 h-9 rounded-lg bg-white/80 border border-white/60 flex items-center justify-center text-teal-primary font-bold text-lg shadow-sm hover:bg-teal-primary hover:text-white transition-colors" onclick="adjustRooms('bathrooms', -1)">−</button>
+                                    <span id="bathroomsCount" class="text-lg font-bold text-slate-deep flex-1 text-center">1</span>
+                                    <button type="button" class="stepper-btn w-9 h-9 rounded-lg bg-white/80 border border-white/60 flex items-center justify-center text-teal-primary font-bold text-lg shadow-sm hover:bg-teal-primary hover:text-white transition-colors" onclick="adjustRooms('bathrooms', 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Frequency -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Frequency</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" class="frequency-pill active rounded-xl border-2 border-teal-primary px-3 py-2.5 text-center text-xs font-semibold transition-all" data-frequency="one-time" data-discount="0">
+                                    One-Time
+                                </button>
+                                <button type="button" class="frequency-pill rounded-xl border-2 border-white/60 px-3 py-2.5 text-center text-xs font-semibold text-slate-700 hover:border-teal-primary/30 transition-all" data-frequency="weekly" data-discount="20">
+                                    Weekly <span class="block text-green-600 text-xs">20% off</span>
+                                </button>
+                                <button type="button" class="frequency-pill rounded-xl border-2 border-white/60 px-3 py-2.5 text-center text-xs font-semibold text-slate-700 hover:border-teal-primary/30 transition-all" data-frequency="biweekly" data-discount="15">
+                                    Bi-Weekly <span class="block text-green-600 text-xs">15% off</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Date & Time -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Preferred Date</label>
+                            <input type="date" id="bookingDate" class="w-full rounded-xl border-2 border-white/60 bg-white/50 px-4 py-3 text-sm text-slate-700 focus:border-teal-primary focus:outline-none focus:ring-2 focus:ring-teal-primary/20 transition-all">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Time Slot</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" class="time-pill active rounded-xl border-2 border-teal-primary px-3 py-2.5 text-center text-xs font-semibold" data-time="morning">
+                                    🌅 Morning<br><span class="text-xs opacity-70">8AM–12PM</span>
+                                </button>
+                                <button type="button" class="time-pill rounded-xl border-2 border-white/60 px-3 py-2.5 text-center text-xs font-semibold text-slate-700 hover:border-teal-primary/30" data-time="afternoon">
+                                    ☀️ Afternoon<br><span class="text-xs opacity-70">12PM–4PM</span>
+                                </button>
+                                <button type="button" class="time-pill rounded-xl border-2 border-white/60 px-3 py-2.5 text-center text-xs font-semibold text-slate-700 hover:border-teal-primary/30" data-time="evening">
+                                    🌙 Evening<br><span class="text-xs opacity-70">4PM–8PM</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Customer Details -->
+                        <div class="space-y-3">
+                            <label class="block text-sm font-semibold text-slate-700">Your Details</label>
+                            <input type="text" id="customerName" placeholder="Full Name" class="w-full rounded-xl border-2 border-white/60 bg-white/50 px-4 py-3 text-sm text-slate-700 placeholder-slate-400 focus:border-teal-primary focus:outline-none focus:ring-2 focus:ring-teal-primary/20 transition-all">
+                            <input type="text" id="customerContact" placeholder="Phone or Email" class="w-full rounded-xl border-2 border-white/60 bg-white/50 px-4 py-3 text-sm text-slate-700 placeholder-slate-400 focus:border-teal-primary focus:outline-none focus:ring-2 focus:ring-teal-primary/20 transition-all">
+                            <input type="text" id="customerAddress" placeholder="Service Address" class="w-full rounded-xl border-2 border-white/60 bg-white/50 px-4 py-3 text-sm text-slate-700 placeholder-slate-400 focus:border-teal-primary focus:outline-none focus:ring-2 focus:ring-teal-primary/20 transition-all">
+                        </div>
+
+                        <!-- Live Price Summary -->
+                        <div class="glass-subtle rounded-2xl p-4 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-slate-600">Base Price</span>
+                                <span id="basePrice" class="text-sm font-semibold text-slate-deep">$75.00</span>
+                            </div>
+                            <div id="discountRow" class="flex items-center justify-between hidden">
+                                <span class="text-sm text-green-600">Frequency Discount</span>
+                                <span id="discountAmount" class="text-sm font-semibold text-green-600">-$0.00</span>
+                            </div>
+                            <div class="border-t border-white/60 pt-3 flex items-center justify-between">
+                                <span class="text-base font-bold text-slate-deep">Total</span>
+                                <span id="totalPrice" class="text-2xl font-extrabold text-teal-primary price-pop">$75.00</span>
+                            </div>
+                            <p id="frequencyNote" class="text-xs text-slate-500 hidden">Per visit • Cancel anytime</p>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="w-full py-4 bg-gradient-to-r from-teal-primary to-cyan-500 hover:from-sky-700 hover:to-teal-primary text-white font-bold text-base rounded-2xl transition-all duration-300 shadow-lg shadow-teal-primary/30 hover:shadow-teal-primary/50 hover:-translate-y-0.5 active:translate-y-0">
+                            Confirm Booking →
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Comparison Grid -->
+    <section id="services" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-deep mb-4">Choose Your Clean</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Every plan includes our satisfaction guarantee. Upgrade anytime.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Standard Clean -->
+                <div class="glass rounded-3xl p-6 lg:p-8 shadow-xl shadow-black/5 hover:shadow-2xl hover:shadow-black/10 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center mb-5">
+                        <span class="text-2xl">🧹</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-deep mb-2">Standard Clean</h3>
+                    <p class="text-sm text-slate-500 mb-5">Perfect for regular maintenance</p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start gap-2 text-sm text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Dust all surfaces & furniture
+                        </li>
+                        <li class="flex items-start gap-2 text-sm text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Vacuum & mop all floors
+                        </li>
+                        <li class="flex items-start gap-2 text-sm text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Kitchen counters & appliances
+                        </li>
+                        <li class="flex items-start gap-2 text-sm text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Bathroom sanitization
+                        </li>
+                        <li class="flex items-start gap-2 text-sm text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Trash removal & tidying
+                        </li>
+                    </ul>
+                    <button onclick="selectService('standard')" class="w-full py-3 rounded-xl border-2 border-teal-primary text-teal-primary font-semibold text-sm hover:bg-teal-primary hover:text-white transition-all duration-200">
+                        Select Plan
+                    </button>
+                </div>
+
+                <!-- Deep Clean -->
+                <div class="glass rounded-3xl p-6 lg:p-8 shadow-xl shadow-black/5 hover:shadow-2xl hover:shadow-black/10 transition-all duration-300 hover:-translate-y-1 relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-teal-primary to-cyan-500 text-white text-xs font-bold rounded-full shadow-lg">
+                        Most Popular
+                    </div>
+                    <div class="w-14 h-14 rounded-2xl bg-purple-100 flex items-center justify-center mb-5">
+                        <span class="text-2xl">✨</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-deep mb-2">Deep Clean</h3>
+                    <p class="text-sm text-slate-500 mb-5">Thorough top-to-bottom cleaning</p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start gap-2 text-sm text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Everything in Standard, plus:
+                        </li>
+                        <li class="flex items-start gap-2 text-sm text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Inside oven & refrigerator
+                        </li>
+                        <li class="flex items-start gap-2 text-sm text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Baseboards & door frames
+                        </li>
+                        <li class="flex items-start gap-2 text-sm text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Window sills & tracks
+                        </li>
+                        <li class="flex items-start gap-2 text-sm text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Light fixtures & ceiling fans
+                        </li>
+                        <li class="flex items-start gap-2 text-sm text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Cabinet fronts & handles
+                        </li>
+                    </ul>
+                    <button onclick="selectService('deep')" class="w-full py-3 rounded-xl bg-gradient-to-r from-teal-primary to-cyan-500 text-white font-semibold text-sm hover:shadow-lg hover:shadow-teal-primary/30 transition-all duration-200">
+                        Select Plan
+                    </button>
+                </div>
+
+                <!-- Move In/Out -->
+                <div class="glass rounded-3xl p-6 lg:p-8 shadow-xl shadow-black/5 hover:shadow-2xl hover:shadow-black/10 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 flex items-center justify-center mb-5">
+                        <span class="text-2xl">📦</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-deep mb-2">Move In/Out</h3>
+                    <p class="text-sm text-slate-500 mb-5">Complete fresh start cleaning</p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start gap-2 text-sm text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Everything in Deep Clean, plus:
+                        </li>
+                        <li class="flex items-start gap-2 text-sm text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Inside all cabinets & closets
+                        </li>
+                        <li class="flex items-start gap-2 text-sm text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Inside windows (interior)
+                        </li>
+                        <li class="flex items-start gap-2 text-sm text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Wall spot cleaning
+                        </li>
+                        <li class="flex items-start gap-2 text-sm text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Appliance deep descale
+                        </li>
+                        <li class="flex items-start gap-2 text-sm text-slate-700">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Garage sweep (if applicable)
+                        </li>
+                    </ul>
+                    <button onclick="selectService('moveinout')" class="w-full py-3 rounded-xl border-2 border-teal-primary text-teal-primary font-semibold text-sm hover:bg-teal-primary hover:text-white transition-all duration-200">
+                        Select Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-deep mb-4">How It Works</h2>
+                <p class="text-slate-600">Three simple steps to a sparkling home</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Step 1 -->
+                <div class="glass-subtle rounded-3xl p-6 text-center hover:bg-white/60 transition-all duration-300">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-teal-primary to-cyan-400 flex items-center justify-center mb-5 shadow-lg shadow-teal-primary/20">
+                        <span class="text-2xl text-white font-extrabold">1</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-deep mb-2">Customize Your Clean</h3>
+                    <p class="text-sm text-slate-600">Choose your service type, home size, and frequency. Get an instant transparent quote.</p>
+                </div>
+
+                <!-- Connector -->
+                <div class="hidden md:flex items-center justify-center absolute left-0 right-0">
+                </div>
+
+                <!-- Step 2 -->
+                <div class="glass-subtle rounded-3xl p-6 text-center hover:bg-white/60 transition-all duration-300">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-teal-primary to-cyan-400 flex items-center justify-center mb-5 shadow-lg shadow-teal-primary/20">
+                        <span class="text-2xl text-white font-extrabold">2</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-deep mb-2">Pick a Date</h3>
+                    <p class="text-sm text-slate-600">Select your preferred date and time slot. We'll confirm your booking instantly.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="glass-subtle rounded-3xl p-6 text-center hover:bg-white/60 transition-all duration-300">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-teal-primary to-cyan-400 flex items-center justify-center mb-5 shadow-lg shadow-teal-primary/20">
+                        <span class="text-2xl text-white font-extrabold">3</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-deep mb-2">Relax While We Shine</h3>
+                    <p class="text-sm text-slate-600">Our vetted pros arrive on time with all supplies. Come home to perfection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-deep mb-4">What Our Clients Say</h2>
+                <p class="text-slate-600">Real reviews from real homes</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass rounded-2xl p-6 shadow-lg shadow-black/5">
+                    <div class="flex items-center gap-1 mb-3">
+                        <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-sm text-slate-700 mb-4 italic">"Absolutely incredible service! My apartment has never looked this clean. The team was punctual, thorough, and so friendly. I'm now a weekly subscriber!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center text-white text-xs font-bold">S</div>
+                        <div>
+                            <p class="text-sm font-semibold text-slate-deep">Sarah M.</p>
+                            <p class="text-xs text-slate-500">Weekly Client • 6 months</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 shadow-lg shadow-black/5">
+                    <div class="flex items-center gap-1 mb-3">
+                        <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-sm text-slate-700 mb-4 italic">"We used the Move-Out service and got our full deposit back! They cleaned things I didn't even think about. Worth every penny."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-white text-xs font-bold">M</div>
+                        <div>
+                            <p class="text-sm font-semibold text-slate-deep">Marcus T.</p>
+                            <p class="text-xs text-slate-500">Move-Out Clean</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 shadow-lg shadow-black/5">
+                    <div class="flex items-center gap-1 mb-3">
+                        <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-sm text-slate-700 mb-4 italic">"As a busy mom of 3, SparkleHome is a lifesaver. The bi-weekly deep cleans keep our chaos under control. Love the eco-friendly products too!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white text-xs font-bold">A</div>
+                        <div>
+                            <p class="text-sm font-semibold text-slate-deep">Aisha K.</p>
+                            <p class="text-xs text-slate-500">Bi-Weekly Client • 1 year</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 px-4 sm:px-6 lg:px-8 border-t border-white/40">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-primary to-cyan-400 flex items-center justify-center">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                    </svg>
+                </div>
+                <span class="text-lg font-bold text-slate-deep">Sparkle<span class="text-teal-primary">Home</span></span>
+            </div>
+            <p class="text-sm text-slate-500">© 2026 SparkleHome. All rights reserved. Making homes sparkle since 2020.</p>
+        </div>
+    </footer>
+
+    <!-- Booking Confirmation Modal -->
+    <div id="confirmationModal" class="fixed inset-0 z-[100] hidden">
+        <div class="modal-overlay absolute inset-0 bg-black/30 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="modal-content glass-strong rounded-3xl p-8 max-w-md w-full relative shadow-2xl shadow-black/20 transform scale-95 opacity-0">
+                <!-- Close Button -->
+                <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/60 flex items-center justify-center hover:bg-white/90 transition-colors">
+                    <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+
+                <!-- Success Icon -->
+                <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center mb-5 shadow-lg shadow-green-400/30">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+
+                <h3 class="text-2xl font-extrabold text-slate-deep text-center mb-2">Booking Confirmed!</h3>
+                <p class="text-sm text-slate-600 text-center mb-6">Your cleaning is scheduled. Here's your summary:</p>
+
+                <!-- Booking Summary -->
+                <div class="glass-subtle rounded-2xl p-5 space-y-3 mb-6">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-slate-600">Reference</span>
+                        <span id="modalRef" class="text-sm font-bold text-teal-primary">#SH-000000</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-slate-600">Service</span>
+                        <span id="modalService" class="text-sm font-semibold text-slate-deep">Standard Clean</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-slate-600">Home Size</span>
+                        <span id="modalSize" class="text-sm font-semibold text-slate-deep">2 Bed / 1 Bath</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-slate-600">Frequency</span>
+                        <span id="modalFrequency" class="text-sm font-semibold text-slate-deep">One-Time</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-slate-600">Date & Time</span>
+                        <span id="modalDateTime" class="text-sm font-semibold text-slate-deep">—</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-slate-600">Customer</span>
+                        <span id="modalCustomer" class="text-sm font-semibold text-slate-deep">—</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-slate-600">Address</span>
+                        <span id="modalAddress" class="text-sm font-semibold text-slate-deep text-right max-w-[180px]">—</span>
+                    </div>
+                    <div class="border-t border-white/60 pt-3 flex justify-between items-center">
+                        <span class="text-base font-bold text-slate-deep">Total</span>
+                        <span id="modalTotal" class="text-xl font-extrabold text-teal-primary">$0.00</span>
+                    </div>
+                </div>
+
+                <p class="text-xs text-slate-500 text-center mb-5">A confirmation has been sent to your contact. Our team will reach out 24 hours before your appointment.</p>
+
+                <button onclick="closeModal()" class="w-full py-3.5 bg-gradient-to-r from-teal-primary to-cyan-500 text-white font-bold rounded-2xl hover:shadow-lg hover:shadow-teal-primary/30 transition-all">
+                    Done ✓
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // ==================== STATE ====================
+        const state = {
+            serviceType: 'standard',
+            pricePerRoom: 25,
+            bedrooms: 2,
+            bathrooms: 1,
+            frequency: 'one-time',
+            discount: 0,
+            timeSlot: 'morning',
+            date: ''
+        };
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('bookingDate').setAttribute('min', today);
+            document.getElementById('bookingDate').value = today;
+            state.date = today;
+
+            // Initialize price
+            updatePrice();
+        });
+
+        // ==================== MOBILE MENU ====================
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // ==================== SERVICE TYPE SELECTION ====================
+        document.querySelectorAll('.service-type-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.service-type-btn').forEach(b => {
+                    b.classList.remove('active');
+                    b.classList.add('border-white/60');
+                    b.classList.remove('border-teal-primary/30');
+                });
+                this.classList.add('active');
+                this.classList.remove('border-white/60');
+
+                state.serviceType = this.dataset.service;
+                state.pricePerRoom = parseInt(this.dataset.price);
+                updatePrice();
+            });
+        });
+
+        // ==================== ROOM STEPPERS ====================
+        function adjustRooms(type, delta) {
+            if (type === 'bedrooms') {
+                state.bedrooms = Math.max(1, Math.min(8, state.bedrooms + delta));
+                document.getElementById('bedroomsCount').textContent = state.bedrooms;
+            } else {
+                state.bathrooms = Math.max(1, Math.min(6, state.bathrooms + delta));
+                document.getElementById('bathroomsCount').textContent = state.bathrooms;
+            }
+            updatePrice();
+        }
+
+        // ==================== FREQUENCY SELECTION ====================
+        document.querySelectorAll('.frequency-pill').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.frequency-pill').forEach(b => {
+                    b.classList.remove('active');
+                    b.classList.add('border-white/60');
+                });
+                this.classList.add('active');
+                this.classList.remove('border-white/60');
+
+                state.frequency = this.dataset.frequency;
+                state.discount = parseInt(this.dataset.discount);
+                updatePrice();
+            });
+        });
+
+        // ==================== TIME SLOT SELECTION ====================
+        document.querySelectorAll('.time-pill').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.time-pill').forEach(b => {
+                    b.classList.remove('active');
+                    b.classList.add('border-white/60');
+                });
+                this.classList.add('active');
+                this.classList.remove('border-white/60');
+
+                state.timeSlot = this.dataset.time;
+            });
+        });
+
+        // ==================== DATE SELECTION ====================
+        document.getElementById('bookingDate').addEventListener('change', function() {
+            state.date = this.value;
+        });
+
+        // ==================== PRICE CALCULATOR ====================
+        function updatePrice() {
+            const totalRooms = state.bedrooms + state.bathrooms;
+            const basePrice = totalRooms * state.pricePerRoom;
+            const discountAmount = basePrice * (state.discount / 100);
+            const totalPrice = basePrice - discountAmount;
+
+            // Update DOM
+            document.getElementById('basePrice').textContent = '$' + basePrice.toFixed(2);
+            document.getElementById('totalPrice').textContent = '$' + totalPrice.toFixed(2);
+
+            // Handle discount row
+            const discountRow = document.getElementById('discountRow');
+            const frequencyNote = document.getElementById('frequencyNote');
+            if (state.discount > 0) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('discountAmount').textContent = '-$' + discountAmount.toFixed(2);
+                frequencyNote.classList.remove('hidden');
+            } else {
+                discountRow.classList.add('hidden');
+                frequencyNote.classList.add('hidden');
+            }
+
+            // Animate price
+            const priceEl = document.getElementById('totalPrice');
+            priceEl.classList.remove('price-pop');
+            void priceEl.offsetWidth; // Trigger reflow
+            priceEl.classList.add('price-pop');
+        }
+
+        // ==================== SERVICE SELECTION FROM CARDS ====================
+        function selectService(service) {
+            // Update state
+            state.serviceType = service;
+
+            // Set price per room based on service
+            const servicePrices = { standard: 25, deep: 40, moveinout: 50 };
+            state.pricePerRoom = servicePrices[service];
+
+            // Update UI buttons
+            document.querySelectorAll('.service-type-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('border-white/60');
+                if (btn.dataset.service === service) {
+                    btn.classList.add('active');
+                    btn.classList.remove('border-white/60');
+                }
+            });
+
+            // Update price
+            updatePrice();
+
+            // Scroll to booking form
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // ==================== FORM SUBMISSION ====================
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('customerName').value.trim();
+            const contact = document.getElementById('customerContact').value.trim();
+            const address = document.getElementById('customerAddress').value.trim();
+            const date = document.getElementById('bookingDate').value;
+
+            // Validation
+            const errors = [];
+            if (!name) errors.push('Please enter your name');
+            if (!contact) errors.push('Please enter your phone or email');
+            if (!address) errors.push('Please enter your service address');
+            if (!date) errors.push('Please select a date');
+
+            if (errors.length > 0) {
+                alert(errors.join('\n'));
+                return;
+            }
+
+            // Generate booking reference
+            const refNumber = 'SH-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+
+            // Calculate final price
+            const totalRooms = state.bedrooms + state.bathrooms;
+            const basePrice = totalRooms * state.pricePerRoom;
+            const discountAmount = basePrice * (state.discount / 100);
+            const totalPrice = basePrice - discountAmount;
+
+            // Service name mapping
+            const serviceNames = { standard: 'Standard Clean', deep: 'Deep Clean', moveinout: 'Move In/Out Clean' };
+            const frequencyNames = { 'one-time': 'One-Time', weekly: 'Weekly (20% off)', biweekly: 'Bi-Weekly (15% off)' };
+            const timeNames = { morning: '8AM–12PM', afternoon: '12PM–4PM', evening: '4PM–8PM' };
+
+            // Format date
+            const dateObj = new Date(date + 'T00:00:00');
+            const formattedDate = dateObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+
+            // Populate modal
+            document.getElementById('modalRef').textContent = '#' + refNumber;
+            document.getElementById('modalService').textContent = serviceNames[state.serviceType];
+            document.getElementById('modalSize').textContent = state.bedrooms + ' Bed / ' + state.bathrooms + ' Bath';
+            document.getElementById('modalFrequency').textContent = frequencyNames[state.frequency];
+            document.getElementById('modalDateTime').textContent = formattedDate + ' • ' + timeNames[state.timeSlot];
+            document.getElementById('modalCustomer').textContent = name;
+            document.getElementById('modalAddress').textContent = address;
+            document.getElementById('modalTotal').textContent = '$' + totalPrice.toFixed(2);
+
+            // Show modal
+            showModal();
+        });
+
+        // ==================== MODAL FUNCTIONS ====================
+        function showModal() {
+            const modal = document.getElementById('confirmationModal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            // Animate in
+            setTimeout(() => {
+                modal.querySelector('.modal-overlay').style.opacity = '1';
+                const content = modal.querySelector('.modal-content');
+                content.style.transform = 'scale(1)';
+                content.style.opacity = '1';
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('confirmationModal');
+            const content = modal.querySelector('.modal-content');
+            const overlay = modal.querySelector('.modal-overlay');
+
+            content.style.transform = 'scale(0.95)';
+            content.style.opacity = '0';
+            overlay.style.opacity = '0';
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // ==================== NAVBAR SCROLL EFFECT ====================
+        let lastScroll = 0;
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('nav');
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 50) {
+                navbar.classList.add('shadow-xl');
+            } else {
+                navbar.classList.remove('shadow-xl');
+            }
+
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
 </html>
